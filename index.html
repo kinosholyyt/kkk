@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust Tours - Explore the World</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">Wanderlust Tours</div>
+        <nav class="main-nav">
+            <a href="index.html" class="active">Home</a>
+            <a href="tours.html">Tours & Gallery</a>
+            <a href="bookings.html">My Bookings</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="about.html">About Us</a>
+            <button id="theme-toggle" class="btn btn-sm btn-outline-light ms-2">☀️</button>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero-section text-white text-center d-flex align-items-center justify-content-center">
+        <div class="container py-5">
+            <h1 class="display-3 fw-bold mb-3 animate-fade-in">Your Next Great Adventure Awaits</h1>
+            <p class="lead mb-4 animate-fade-in delay-1">Discover exclusive deals on tours and flight tickets across the globe.</p>
+            <a href="tours.html" class="btn btn-primary btn-lg mt-3 shadow-lg animate-slide-up">Explore Our Tours</a>
+        </div>
+    </section>
+
+        <section class="featured-tours py-5">
+            <div class="container">
+                <h2 class="text-center mb-5">Our Top Destinations</h2>
+
+                <div class="tour-grid">
+
+                    <div class="tour-card bg-dark p-3 border rounded shadow-sm">
+                        <img src="https://res.cloudinary.com/djcyhbk2e/image/upload/c_limit,f_auto,q_50,w_1400/v1/gvv/prod/ddztan6msdulijtcovok" class="img-fluid rounded mb-3" alt="Eiffel Tower, Paris" loading="lazy">
+                        <h3>Romantic Paris</h3>
+                        <p>Experience the city of love, art, and exquisite cuisine. 7 days / 6 nights.</p>
+                        <ul class="list-unstyled">
+                            <li>Includes airfare</li>
+                            <li>Hotel and breakfast</li>
+                        </ul>
+                        <a href="https://www.headout.com/blog/paris-travel-guide/" class="btn btn-outline-primary btn-sm">Details</a>
+                    </div>
+
+                    <div class="tour-card bg-dark p-3 border rounded shadow-sm">
+                        <img src="https://res.cloudinary.com/aenetworks/image/upload/c_fill,ar_2,w_3840,h_1920,g_auto/dpr_auto/f_auto/q_auto:eco/v1/gettyimages-1390815938?_a=BAVAZGID0" class="img-fluid rounded mb-3" alt="Tokyo Skyscraper" loading="lazy">
+                        <h3>Neon Tokyo</h3>
+                        <p>Explore the vibrant blend of futuristic skyscrapers and historic temples. 10 days / 9 nights.</p>
+                        <ul class="list-unstyled">
+                            <li>Guided tours</li>
+                            <li>Bullet train passes</li>
+                        </ul>
+                        <a href="#" class="btn btn-outline-primary btn-sm">Details</a>
+                    </div>
+
+                    <div class="tour-card bg-dark p-3 border rounded shadow-sm">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBRQHY9wJRxI7fMTTydWRLXHmnNbNPanylcQ&s" class="img-fluid rounded mb-3" alt="Bali Beach" loading="lazy">
+                        <h3>Serene Bali</h3>
+                        <p>Relax on tropical beaches and explore ancient spiritual sites. 5 days / 4 nights.</p>
+                        <ul class="list-unstyled">
+                            <li>Resort stay</li>
+                            <li>Daily spa session</li>
+                        </ul>
+                        <a href="#" class="btn btn-outline-primary btn-sm">Details</a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="api-widget py-5 bg-info bg-opacity-10">
+            <div class="container">
+                <h2 class="text-center mb-4">Live Weather Forecast</h2>
+                <div id="weather-info" class="text-center p-3 border rounded bg-white">
+                    Loading weather for featured cities...
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="main-footer py-4">
+        <div class="container text-center">
+            <p class="mb-2">Follow Us:
+                 <a href="https://www.facebook.com/TravelChannel/?referrer=video_home" class="text-white mx-2">Facebook</a> |
+                <a href="https://www.instagram.com/travell.officiall/" class="text-white mx-2">Instagram</a>
+            </p>
+            <p class="contact-info">Email: info@wanderlust.com | Phone: +1 234 567 890</p>
+            <p class="mb-0">&copy; 2025 Wanderlust Tours. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,268 @@
+/* ========================================================= */
+/* ФИНАЛЬНЫЙ CSS ДИЗАЙН                                     */
+/* ========================================================= */
+
+/* 3. CSS Variables: ТЁМНАЯ ТЕМА */
+:root {
+    --primary-color: #4db8ff;
+    --primary-hover: #1e87d0;
+    --dark-text: #f1f1f1;
+    --light-text: #212529;
+    --unified-bg-start: #2c313a;
+    --unified-bg-end: #1e242a;
+    --shadow-dark: rgba(255, 255, 255, 0.08);
+    --header-height: 70px;
+    --card-bg-color: #383c47; /* Дополнительный цвет для карточек/инфо-блоков */
+}
+
+/* Секция для light-theme */
+body.light-theme {
+    --primary-color: #007bff;
+    --dark-text: #333333;
+    --light-text: #f1f1f1;
+    --unified-bg-start: #F9F9F9;
+    --unified-bg-end: #F1F1F1;
+    --shadow-dark: rgba(0, 0, 0, 0.1);
+    --card-bg-color: #ffffff;
+}
+
+/* Base Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--dark-text);
+    margin: 0;
+    padding-top: var(--header-height);
+    transition: background-color 0.3s, color 0.3s;
+    background: linear-gradient(to bottom, var(--unified-bg-start), var(--unified-bg-end));
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* 🚨 НОВОЕ: Универсальный класс для белого текста 🚨 */
+.text-white-force {
+    color: var(--dark-text) !important;
+}
+/* ---------------------------------------------------- */
+
+
+/* 1. Header & Navigation */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+    background-color: var(--unified-bg-start);
+    color: var(--dark-text);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    height: var(--header-height);
+    box-shadow: 0 2px 8px var(--shadow-dark);
+}
+
+.logo {
+    font-family: 'Merriweather', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.main-nav a {
+    color: var(--dark-text);
+    text-decoration: none;
+    margin-left: 1.5rem;
+    padding: 0.5rem 0;
+    position: relative;
+    transition: color 0.3s;
+    outline: none;
+}
+
+.main-nav a:hover, .main-nav a.active {
+    color: var(--primary-color);
+}
+.main-nav a.active::after, .main-nav a:hover::after {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 3px;
+    background: var(--primary-color);
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+}
+
+/* Tour Card Styling */
+.tour-card {
+    background-color: var(--card-bg-color);
+    color: var(--dark-text);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px var(--shadow-dark);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.tour-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px var(--shadow-dark);
+}
+
+.tour-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+/* 3. CSS Grid */
+.tour-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+    padding: 3rem 0;
+}
+
+
+/* 5.3 Modal Styling (Для кнопок Edit/Add) */
+.modal-content {
+    background-color: var(--unified-bg-end);
+    color: var(--dark-text);
+}
+.modal-header, .modal-footer {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+.btn-close {
+    background-color: transparent;
+    filter: invert(1);
+}
+
+/* Table Styling (Bookings page) */
+.data-table {
+    --bs-table-bg: var(--unified-bg-start);
+    --bs-table-color: var(--dark-text);
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.data-table thead {
+    background-color: var(--unified-bg-end);
+    color: var(--primary-color);
+}
+.data-table th, .data-table td {
+     border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* 3. Pseudo-class :nth-child() */
+.data-table tbody tr:nth-child(odd) {
+    background-color: var(--unified-bg-start);
+}
+.data-table tbody tr:nth-child(even) {
+    background-color: var(--unified-bg-end);
+}
+
+/* --- Секция Live Weather Forecast FIX --- */
+.api-widget {
+    background-color: var(--unified-bg-start) !important;
+    padding: 3rem 0;
+    margin-top: 3rem;
+    box-shadow: 0 4px 15px var(--shadow-dark);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#weather-info {
+    background-color: var(--unified-bg-start) !important;
+    color: var(--dark-text);
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    padding: 1.5rem !important;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px var(--shadow-dark);
+}
+.api-widget h4, .api-widget h2 {
+    color: var(--dark-text);
+}
+
+/* --- Contact Page Styles --- */
+.info-card {
+    background-color: var(--card-bg-color);
+    color: var(--dark-text);
+    max-width: 500px;
+}
+
+/* 🚨 Стили для контейнера карты 🚨 */
+.map-container {
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    background-color: var(--card-bg-color);
+}
+.map-container iframe {
+    display: block;
+}
+
+
+/* 1. Footer Styling */
+.main-footer {
+    background-color: var(--unified-bg-end);
+    color: var(--dark-text);
+    padding: 3rem 0;
+    box-shadow: 0 -4px 10px var(--shadow-dark);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.main-footer a {
+    color: var(--primary-color);
+}
+
+
+/* --- 4. Responsive Design: Media Queries --- */
+
+@media (max-width: 992px) {
+    .tour-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .main-header {
+        flex-direction: column;
+        height: auto;
+        position: relative;
+        padding: 1rem;
+        box-shadow: none;
+    }
+
+    body {
+        padding-top: 0;
+    }
+
+    .main-nav {
+        flex-direction: column;
+        width: 100%;
+        margin-top: 0.5rem;
+    }
+
+    .main-nav a {
+        margin: 0.5rem 0;
+    }
+
+    .tour-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-section {
+        height: 400px;
+    }
+/* ======================================= */
+/* СТИЛИ ВАЛИДАЦИИ В РЕАЛЬНОМ ВРЕМЕНИ */
+/* ======================================= */
+
+/* Стили для сообщения об ошибке */
+.validation-message {
+    color: #dc3545; /* Красный цвет ошибки */
+    font-size: 0.875em;
+    margin-top: 5px;
+    display: none; /* По умолчанию скрыто */
+}
+
+/* Стили для выделения поля с ошибкой */
+.is-invalid-input {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25) !important;
+}
+}
